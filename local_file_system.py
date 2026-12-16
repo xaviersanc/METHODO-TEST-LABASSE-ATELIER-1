@@ -16,6 +16,9 @@ class LocalFileSystem(FileSystem):
     def basename(self, path):
         return os.path.basename(path)
 
+    def dirname(self, path):
+        return os.path.dirname(path)
+
     def copy(self, source, destination):
         shutil.copy2(source, destination)
 

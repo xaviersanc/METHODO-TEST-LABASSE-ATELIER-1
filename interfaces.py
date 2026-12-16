@@ -30,6 +30,10 @@ class FileSystem(ABC):
         """Last element of a path"""
 
     @abstractmethod
+    def dirname(self, path):
+        """Parent folder of a path"""
+
+    @abstractmethod
     def copy(self, source, destination):
         """Copy source into destination"""
 
@@ -48,3 +52,15 @@ class UserInterface(ABC):
     @abstractmethod
     def show_message(self, message):
         """Inform the user"""
+
+    # Choix possibles retournés par error_choice
+    IGNORE = 0
+    IGNORE_ALL = 1
+    STOP = 2
+    ROLLBACK = 3
+
+    @abstractmethod
+    def error_choice(self, message):
+        """Inform the user of an error and return his choice as an int:
+        0 ignore and continue, 1 always ignore errors, 2 stop the operation,
+        3 cancel the operation and roll back what was done."""

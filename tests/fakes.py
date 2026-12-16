@@ -38,6 +38,9 @@ class FakeFileSystem(FileSystem):
     def basename(self, path):
         return path.rsplit('/', 1)[-1]
 
+    def dirname(self, path):
+        return path.rsplit('/', 1)[0]
+
     def copy(self, source, destination):
         self._check(source)
         self.calls.append(('copy', source, destination))
