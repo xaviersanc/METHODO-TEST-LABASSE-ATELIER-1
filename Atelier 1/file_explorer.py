@@ -1,4 +1,3 @@
-"""Exploration : navigation dans les dossiers et sélection d'éléments"""
 import os
 
 from interfaces import Explorer
@@ -55,8 +54,6 @@ class FileSelector:
 
 
 class FileExplorer(Explorer):
-    """Exploration : navigation dans les dossiers et sélection d'éléments"""
-
     def __init__(self):
         self.current_path = os.path.expanduser('~')
         self.file_selector = FileSelector()
@@ -69,7 +66,7 @@ class FileExplorer(Explorer):
             print("-" * 50)
             for index, element in enumerate(contents):
                 full_path = os.path.join(self.current_path, element)
-                element_type = "📁 Folder" if os.path.isdir(full_path) else "📄 File"
+                element_type = "[Folder]" if os.path.isdir(full_path) else "[File]"
                 print(f"{index}. {element_type}: {element}")
         except PermissionError:
             print("Access denied to this directory.")
@@ -97,7 +94,7 @@ class FileExplorer(Explorer):
         self.display_directory_contents()
 
     def get_selected_files(self):
-        """Return the currently selected files"""
+        """Return the selected files"""
         return self.file_selector.get_selected_files()
 
     def clear_selection(self):

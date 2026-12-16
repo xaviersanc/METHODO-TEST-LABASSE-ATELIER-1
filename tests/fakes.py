@@ -1,7 +1,7 @@
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'Atelier 1'))
 
 from interfaces import Explorer, FileSystem, UserInterface
 
@@ -18,7 +18,7 @@ class FakeExplorer(Explorer):
 
 
 class FakeFileSystem(FileSystem):
-    """Système de fichiers en mémoire ; `failing` = chemins qui lèvent OSError."""
+    # faux systeme de fichiers en memoire, failing = fichiers qui plantent
 
     def __init__(self, existing=(), failing=()):
         self.files = set(existing)

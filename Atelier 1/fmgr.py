@@ -1,6 +1,5 @@
-""" File Manager Console Application
-    Generated with Claude 3.5 Haiku, puis refactorisé (ateliers de testabilité).
-"""
+# File Manager Console Application
+# Code de depart genere avec Claude 3.5 Haiku, puis refactorise pour l'atelier 1
 from console_ui import ConsoleUI
 from file_explorer import FileExplorer
 from file_manager import FileManager
@@ -28,7 +27,8 @@ def main_menu():
             if choice == '1':
                 explorer.display_directory_contents()
             elif choice == '2':
-                explorer.navigate(int(input("Enter navigation index: ")))
+                index = int(input("Enter navigation index: "))
+                explorer.navigate(index)
             elif choice == '3':
                 explorer.go_to_parent_directory()
             elif choice == '4':
@@ -36,9 +36,11 @@ def main_menu():
                 indices = input("Enter file indices to select (comma-separated): ")
                 explorer.file_selector.select_files_by_indices(indices, explorer.current_path)
             elif choice == '5':
-                file_manager.copy_files(input("Enter destination path for copying: "))
+                dest = input("Enter destination path for copying: ")
+                file_manager.copy_files(dest)
             elif choice == '6':
-                file_manager.move_files(input("Enter destination path for moving: "))
+                dest = input("Enter destination path for moving: ")
+                file_manager.move_files(dest)
             elif choice == '7':
                 file_manager.delete_files()
             elif choice == '8':
@@ -47,7 +49,7 @@ def main_menu():
             else:
                 print("Invalid choice")
         except Exception as e:
-            print(f"An error occurred: {e}")
+            print("An error occurred: " + str(e))
 
 
 if __name__ == "__main__":

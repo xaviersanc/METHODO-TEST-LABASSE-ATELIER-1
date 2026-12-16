@@ -5,7 +5,7 @@ from interfaces import FileSystem
 
 
 class LocalFileSystem(FileSystem):
-    """Implémentation réelle basée sur os et shutil."""
+    # vraie version qui utilise os et shutil
 
     def exists(self, path):
         return os.path.exists(path)
